@@ -44,13 +44,6 @@ body {
   color: var(--foreground);
 }
 
-.grid-paper {
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
 [cmdk-overlay] {
   position: fixed;
   inset: 0;

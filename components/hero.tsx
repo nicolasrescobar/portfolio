@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, Download } from "lucide-react"
 import { learningNow, profile } from "@/lib/data"
+import { InteractiveBackground } from "@/components/interactive-background"
 
 const board = [
   { label: "Ahora", value: "Consultor externo · Club Atlético Fisherton" },
@@ -10,8 +11,9 @@ const board = [
 
 export function Hero() {
   return (
-    <section id="inicio" className="grid-paper border-b border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-16 md:px-6 md:py-24 lg:flex-row lg:items-end lg:justify-between">
+    <section id="inicio" className="relative overflow-hidden border-b border-border">
+      <InteractiveBackground />
+      <div className="relative mx-auto flex max-w-6xl flex-col gap-12 px-4 py-16 md:px-6 md:py-24 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex max-w-2xl flex-col gap-6">
           <p className="font-mono text-sm text-muted-foreground">{profile.location}</p>
           <h1 className="text-balance text-5xl font-semibold leading-none tracking-tight md:text-7xl">
