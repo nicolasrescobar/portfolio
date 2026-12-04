@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f2f3ef;
+  --foreground: #10161f;
+  --card: #f9f9f6;
+  --card-foreground: #10161f;
+  --muted: #e2e4de;
+  --muted-foreground: #565e6b;
+  --primary: #1d43cf;
+  --primary-foreground: #f9f9f6;
+  --accent: #f4b000;
+  --accent-foreground: #10161f;
+  --border: #d3d6cf;
+  --ring: #1d43cf;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+[cmdk-overlay] {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--foreground) 40%, transparent);
+}
+
+[cmdk-dialog] {
+  position: fixed;
+  left: 50%;
+  top: 15vh;
+  z-index: 61;
+  width: min(36rem, calc(100vw - 2rem));
+  transform: translateX(-50%);
+}
+
+[cmdk-item][data-selected="true"] {
+  background: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
