@@ -1,15 +1,13 @@
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react"
-import { learningNow, profile } from "@/lib/data"
-import { InteractiveBackground } from "@/components/interactive-background"
+"use client"
 
-const board = [
-  { label: "Ahora", value: "Consultor externo · Club Atlético Fisherton" },
-  { label: "Premio", value: "2° puesto CoNaIISI 2025 · Algoritmos genéticos" },
-  { label: "Estudio", value: "Ing. en Sistemas UTN · 2 materias restantes" },
-  { label: "Estado", value: "Abierto a oportunidades", live: true },
-]
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react"
+import { InteractiveBackground } from "@/components/interactive-background"
+import { useLanguage } from "@/lib/i18n"
 
 export function Hero() {
+  const { t } = useLanguage()
+  const { profile, hero, learningNow } = t
+
   return (
     <section id="inicio" className="relative overflow-hidden border-b border-border">
       <InteractiveBackground />
@@ -19,16 +17,13 @@ export function Hero() {
           <h1 className="text-balance text-5xl font-semibold leading-none tracking-tight md:text-7xl">
             {profile.name}
           </h1>
-          <p className="text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">
-            Construyo software que llega a producción: desde agentes de IA y reconocimiento facial hasta la
-            transformación digital de un club. Recorré el mapa para ver qué aprendí en cada parada.
-          </p>
+          <p className="text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">{hero.intro}</p>
           <div className="flex flex-wrap items-center gap-3">
             <a
               href="#mapa"
               className="flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
-              Recorrer el mapa
+              {hero.ctaMap}
               <ArrowDown className="size-4" aria-hidden="true" />
             </a>
             <a
@@ -37,7 +32,7 @@ export function Hero() {
               className="flex items-center gap-2 rounded-full border border-foreground px-5 py-3 text-sm font-medium transition-colors hover:bg-foreground hover:text-background"
             >
               <Download className="size-4" aria-hidden="true" />
-              Descargar CV
+              {hero.ctaCv}
             </a>
             <a
               href={profile.linkedin}
@@ -52,16 +47,16 @@ export function Hero() {
         </div>
 
         <aside
-          aria-label="Estado actual"
+          aria-label={hero.asideAriaLabel}
           className="w-full max-w-md rounded-lg bg-foreground p-5 font-mono text-sm text-background shadow-xl"
         >
           <div className="flex items-center justify-between border-b border-background/20 pb-3 text-xs uppercase tracking-widest text-background/60">
-            <span>Tablero</span>
-            <span>Rosario · AR</span>
+            <span>{hero.boardTitle}</span>
+            <span>{hero.boardLocation}</span>
           </div>
           <dl className="flex flex-col">
-            {board.map((row) => (
-              <div key={row.label} className="flex gap-4 border-b border-background/10 py-3 last:border-0">
+            {hero.boardRows.map((row) => (
+              <div key={row.id} className="flex gap-4 border-b border-background/10 py-3 last:border-0">
                 <dt className="w-16 shrink-0 text-xs uppercase tracking-wider text-accent">{row.label}</dt>
                 <dd className="flex items-center gap-2 leading-relaxed">
                   {row.live && (
@@ -73,11 +68,11 @@ export function Hero() {
             ))}
           </dl>
           <div className="flex flex-col gap-2 pt-3">
-            <p className="text-xs uppercase tracking-wider text-background/60">Aprendiendo ahora</p>
+            <p className="text-xs uppercase tracking-wider text-background/60">{hero.learningTitle}</p>
             <ul className="flex flex-wrap gap-2">
               {learningNow.map((item) => (
-                <li key={item} className="rounded border border-background/25 px-2 py-1 text-xs">
-                  {item}
+                <li key={item.id} className="rounded border border-background/25 px-2 py-1 text-xs">
+                  {item.label}
                 </li>
               ))}
             </ul>

@@ -1,5 +1,8 @@
+"use client"
+
 import { ArrowUpRight, MapPin } from "lucide-react"
-import { projects, statusLabel, type ProjectStatus } from "@/lib/data"
+import { type ProjectStatus } from "@/lib/data"
+import { useLanguage } from "@/lib/i18n"
 
 const statusStyle: Record<ProjectStatus, string> = {
   produccion: "bg-primary text-primary-foreground",
@@ -8,14 +11,15 @@ const statusStyle: Record<ProjectStatus, string> = {
 }
 
 export function Projects() {
+  const { t } = useLanguage()
+  const { projects, projectsSection, statusLabel } = t
+
   return (
     <section id="proyectos" className="border-b border-border bg-card">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-20 md:px-6">
         <div className="flex flex-col gap-3 md:max-w-2xl">
-          <p className="font-mono text-sm text-primary">Proyectos destacados</p>
-          <h2 className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            Problemas reales, soluciones en camino a producción
-          </h2>
+          <p className="font-mono text-sm text-primary">{projectsSection.eyebrow}</p>
+          <h2 className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">{projectsSection.title}</h2>
         </div>
 
         <div className="grid gap-4 md:grid-cols-2">
@@ -41,16 +45,20 @@ export function Projects() {
 
               <dl className={`grid gap-4 ${index === 0 ? "md:grid-cols-2" : ""}`}>
                 <div className="flex flex-col gap-1">
-                  <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Problema</dt>
+                  <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                    {projectsSection.problemLabel}
+                  </dt>
                   <dd className="text-pretty leading-relaxed">{project.problem}</dd>
                 </div>
                 <div className="flex flex-col gap-1">
-                  <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Solución</dt>
+                  <dt className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                    {projectsSection.solutionLabel}
+                  </dt>
                   <dd className="text-pretty leading-relaxed">{project.solution}</dd>
                 </div>
               </dl>
 
-              <ul className="flex flex-wrap gap-1.5" aria-label="Stack">
+              <ul className="flex flex-wrap gap-1.5" aria-label={projectsSection.stackAriaLabel}>
                 {project.stack.map((tech) => (
                   <li key={tech} className="rounded-full border border-border px-2.5 py-1 font-mono text-xs">
                     {tech}
@@ -76,7 +84,7 @@ export function Projects() {
                     className="flex items-center gap-1 font-medium hover:underline"
                   >
                     <MapPin className="size-4" aria-hidden="true" />
-                    Qué aprendí
+                    {projectsSection.learnedLink}
                   </a>
                 )}
                 {project.note && <span className="ml-auto font-mono text-xs text-muted-foreground">{project.note}</span>}

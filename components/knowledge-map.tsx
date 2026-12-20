@@ -4,39 +4,38 @@ import { motion, useReducedMotion, useScroll, useSpring } from "motion/react"
 import { X } from "lucide-react"
 import { useRef } from "react"
 import { useSkillFilter } from "@/components/skill-filter"
-import { kindLabel, nextStation, skillGroups, stations, stationsWithSkill } from "@/lib/data"
+import { stationsWithSkill } from "@/lib/data"
+import { useLanguage } from "@/lib/i18n"
 
 export function KnowledgeMap() {
   const { skill, setSkill } = useSkillFilter()
+  const { t } = useLanguage()
+  const { kindLabel, knowledgeMap: km, nextStation, skillGroups, skillLabels, stations } = t
   const lineRef = useRef<HTMLOListElement>(null)
   const reduceMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: lineRef, offset: ["start 75%", "end 55%"] })
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
-  const matches = skill ? stationsWithSkill(skill).length : stations.length
+  const matches = skill ? stationsWithSkill(stations, skill).length : stations.length
+  const stationWord = (count: number) => (count === 1 ? km.stationSingular : km.stationPlural)
 
   return (
     <section id="mapa" className="border-b border-border">
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-20 md:px-6 lg:flex-row lg:gap-16">
         <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:w-80 lg:shrink-0 lg:self-start">
           <div className="flex flex-col gap-3">
-            <p className="font-mono text-sm text-primary">Línea de conocimiento</p>
-            <h2 className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-              Cada parada me dejó algo
-            </h2>
-            <p className="text-pretty leading-relaxed text-muted-foreground">
-              Elegí una tecnología para iluminar las estaciones donde la usé. Las que se repiten son transbordos:
-              conocimiento que llevé de un proyecto al siguiente.
-            </p>
+            <p className="font-mono text-sm text-primary">{km.eyebrow}</p>
+            <h2 className="text-balance text-3xl font-semibold tracking-tight md:text-4xl">{km.title}</h2>
+            <p className="text-pretty leading-relaxed text-muted-foreground">{km.description}</p>
           </div>
 
-          <div className="flex flex-col gap-4" role="group" aria-label="Filtrar por tecnología">
+          <div className="flex flex-col gap-4" role="group" aria-label={km.filterAriaLabel}>
             {skillGroups.map((group) => (
-              <div key={group.label} className="flex flex-col gap-2">
+              <div key={group.id} className="flex flex-col gap-2">
                 <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{group.label}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {group.skills.map((name) => {
-                    const count = stationsWithSkill(name).length
+                    const count = stationsWithSkill(stations, name).length
                     const active = skill === name
                     return (
                       <button
@@ -50,11 +49,11 @@ export function KnowledgeMap() {
                             : "border-border bg-card hover:border-foreground"
                         }`}
                       >
-                        {name}
+                        {skillLabels[name]}
                         {count > 1 && (
                           <span
                             className={`font-mono ${active ? "text-accent" : "text-primary"}`}
-                            aria-label={`${count} estaciones`}
+                            aria-label={`${count} ${stationWord(count)}`}
                           >
                             {count}
                           </span>
@@ -71,8 +70,8 @@ export function KnowledgeMap() {
             {skill ? (
               <>
                 <span className="text-muted-foreground">
-                  <strong className="text-foreground">{skill}</strong> en {matches}{" "}
-                  {matches === 1 ? "estación" : "estaciones"}
+                  <strong className="text-foreground">{skillLabels[skill]}</strong> {km.inWord} {matches}{" "}
+                  {stationWord(matches)}
                 </span>
                 <button
                   type="button"
@@ -80,11 +79,11 @@ export function KnowledgeMap() {
                   className="flex items-center gap-1 rounded-full border border-border px-2 py-1 text-xs hover:border-foreground"
                 >
                   <X className="size-3" aria-hidden="true" />
-                  Limpiar
+                  {km.clear}
                 </button>
               </>
             ) : (
-              <span className="text-muted-foreground">Mostrando todo el recorrido</span>
+              <span className="text-muted-foreground">{km.showingAll}</span>
             )}
           </div>
         </div>
@@ -134,10 +133,10 @@ export function KnowledgeMap() {
                   </header>
                   <p className="text-pretty leading-relaxed">{station.summary}</p>
                   <div className="flex flex-col gap-1 border-l-2 border-accent pl-4">
-                    <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">Qué aprendí</p>
+                    <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{km.learnedTitle}</p>
                     <p className="text-pretty leading-relaxed">{station.learned}</p>
                   </div>
-                  <ul className="flex flex-wrap gap-1.5" aria-label="Tecnologías">
+                  <ul className="flex flex-wrap gap-1.5" aria-label={km.technologiesAria}>
                     {station.skills.map((name) => (
                       <li key={name}>
                         <button
@@ -149,7 +148,7 @@ export function KnowledgeMap() {
                               : "bg-muted text-foreground hover:bg-foreground hover:text-background"
                           }`}
                         >
-                          {name}
+                          {skillLabels[name]}
                         </button>
                       </li>
                     ))}
